@@ -1,0 +1,719 @@
+/* File CSS utama untuk mengatur tampilan Personal Portfolio */
+/* Aturan gaya (styling) ditambahkan secara bertahap sesuai tahapan proyek */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Mengaktifkan gulir halus (smooth scroll) saat tautan anchor diklik */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #1e293b;
+  /* Warna latar default jika JavaScript gagal dimuat, serta transisi halus saat scroll */
+  background-color: #EAF2FF;
+  transition: background-color 0.25s ease;
+}
+
+/* Navbar sticky agar tetap berada di bagian atas saat halaman digulir */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #1e293b;
+  padding: 14px 20px;
+  overflow: hidden;
+}
+
+/* Canvas latar navbar di belakang tautan menu */
+.navbar-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* Menjaga menu navigasi berada di atas canvas */
+.navbar nav {
+  position: relative;
+  z-index: 1;
+}
+
+/* Menggunakan Flexbox untuk menyusun menu navbar secara horizontal dan rapi */
+.nav-list {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap; /* Agar menu otomatis turun baris jika layar terlalu sempit */
+  gap: 24px;
+}
+
+/* Gaya tautan menu navbar */
+.nav-list a {
+  display: inline-block;
+  color: #f8fafc;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+/* Efek hover saat kursor diarahkan ke menu navbar */
+.nav-list a:hover {
+  background-color: #38bdf8;
+  color: #0f172a;
+  transform: translateY(-4px);
+}
+
+/* Memberi jarak atas saat scroll ke anchor agar tidak tertutup navbar sticky */
+section {
+  scroll-margin-top: 70px;
+}
+
+/* Penyesuaian tampilan navbar agar tetap nyaman di layar kecil (ponsel) */
+@media (max-width: 600px) {
+  .navbar {
+    padding: 10px 12px;
+  }
+
+  .nav-list {
+    gap: 10px;
+  }
+
+  .nav-list a {
+    font-size: 14px;
+    padding: 6px 10px;
+  }
+}
+
+/* ================================
+   Bagian Home (Tahap 3)
+   ================================ */
+.home-section {
+  background-color: transparent;
+  padding: 60px 20px;
+}
+
+/* Wadah fleksibel agar teks dan foto berdampingan di desktop, serta bertumpuk di layar kecil */
+.home-container {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.home-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.home-text h1 {
+  font-size: 32px;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.home-role {
+  font-size: 18px;
+  font-weight: 600;
+  color: #0284c7;
+  margin-bottom: 16px;
+}
+
+.home-summary {
+  font-size: 16px;
+  color: #475569;
+  margin-bottom: 24px;
+}
+
+/* Wadah tombol ajakan menuju About dan Contact */
+.home-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efek hover tombol: naik 4px dengan bayangan membesar */
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background-color: #0284c7;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: #0369a1;
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
+
+.btn-secondary:hover {
+  background-color: #f1f5f9;
+}
+
+/* Gaya foto profil dan placeholder lingkaran */
+.home-photo {
+  display: flex;
+  justify-content: center;
+}
+
+.home-photo img,
+.photo-placeholder {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 4px solid #38bdf8;
+}
+
+/* Animasi masuk foto profil saat halaman dibuka (fade dan scale 0.9 ke 1) */
+@keyframes photoFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.home-photo img {
+  object-fit: cover;
+  animation: photoFadeIn 0.8s ease-out forwards;
+}
+
+.photo-placeholder {
+  background-color: #e2e8f0;
+  color: #475569;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+}
+
+/* Penyesuaian bagian Home untuk layar kecil */
+@media (max-width: 600px) {
+  .home-section {
+    padding: 40px 16px;
+  }
+
+  .home-container {
+    justify-content: center;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .home-text {
+    min-width: 0;
+  }
+
+  .home-text h1 {
+    font-size: 26px;
+  }
+
+  .home-actions {
+    justify-content: center;
+  }
+
+  .home-photo img,
+  .photo-placeholder {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+/* ================================
+   Bagian About (Tahap 4)
+   ================================ */
+.about-section {
+  background-color: transparent;
+  padding: 60px 20px;
+}
+
+/* Membatasi lebar konten agar teks nyaman dibaca di layar lebar */
+.about-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Judul tiap bagian agar seragam dan jelas */
+.section-title {
+  font-size: 28px;
+  color: #0f172a;
+  margin-bottom: 20px;
+  border-bottom: 3px solid #38bdf8;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.about-bio {
+  font-size: 16px;
+  color: #334155;
+  margin-bottom: 24px;
+}
+
+.about-group {
+  margin-bottom: 20px;
+}
+
+.about-group h3 {
+  font-size: 19px;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.about-list {
+  padding-left: 20px;
+  color: #475569;
+}
+
+.about-list li {
+  margin-bottom: 6px;
+}
+
+.about-group p {
+  font-size: 16px;
+  color: #475569;
+}
+
+/* Penyesuaian bagian About untuk layar kecil */
+@media (max-width: 600px) {
+  .about-section {
+    padding: 40px 16px;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+}
+
+/* ================================
+   Bagian Skills (Tahap 5)
+   ================================ */
+.skills-section {
+  background-color: transparent;
+  padding: 60px 20px;
+}
+
+.skills-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* CSS Grid responsif: jumlah kolom menyesuaikan lebar layar secara otomatis */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 8px;
+}
+
+/* Tampilan kartu untuk setiap skill */
+.skill-card {
+  height: 100%;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #38bdf8;
+  border-radius: 8px;
+  padding: 20px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Efek sorot: kartu naik 6px, sedikit membesar (scale 1.03), dan bayangan lebih kuat */
+.skill-card:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+}
+
+/* Efek tekan/sentuh pada kartu (bekerja juga di layar sentuh) */
+.skill-card:active {
+  transform: scale(0.97);
+}
+
+.skill-card h3 {
+  font-size: 18px;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.skill-level {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0284c7;
+  margin-bottom: 10px;
+}
+
+.skill-desc {
+  font-size: 14px;
+  color: #475569;
+}
+
+/* Penyesuaian bagian Skills untuk layar kecil */
+@media (max-width: 600px) {
+  .skills-section {
+    padding: 40px 16px;
+  }
+}
+
+/* ================================
+   Bagian Contact (Tahap 6)
+   ================================ */
+.contact-section {
+  background-color: transparent;
+  padding: 60px 20px;
+}
+
+.contact-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-note {
+  font-size: 15px;
+  color: #475569;
+  margin-bottom: 20px;
+}
+
+/* Daftar kontak yang rapi dan mudah dibaca */
+.contact-list {
+  list-style: none;
+  margin-bottom: 24px;
+}
+
+.contact-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 16px;
+  overflow-wrap: break-word;
+}
+
+.contact-list a {
+  display: inline-block;
+  color: #0284c7;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Efek sorot pada tautan kontak */
+.contact-list a:hover {
+  color: #0369a1;
+  background-color: #f0f9ff;
+  transform: scale(1.03);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+}
+
+/* Efek tekan/sentuh pada tautan kontak */
+.contact-list a:active {
+  transform: scale(0.97);
+}
+
+/* Tautan media sosial */
+.social-links h3 {
+  font-size: 18px;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.social-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  display: inline-block;
+  padding: 8px 16px;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Efek sorot pada tombol media sosial */
+.social-link:hover,
+.social-link.stagger-item.is-visible:hover {
+  background-color: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+  transform: scale(1.03);
+  box-shadow: 0 8px 18px rgba(2, 132, 199, 0.25);
+}
+
+/* Efek tekan/sentuh pada tombol media sosial */
+.social-link:active,
+.social-link.stagger-item.is-visible:active {
+  transform: scale(0.97);
+}
+
+/* Penyesuaian bagian Contact untuk layar kecil */
+@media (max-width: 600px) {
+  .contact-section {
+    padding: 40px 16px;
+  }
+}
+
+/* ================================
+   Bagian Pesan (Tahap 7)
+   ================================ */
+.pesan-section {
+  background-color: transparent;
+  padding: 60px 20px;
+}
+
+.pesan-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.pesan-info {
+  font-size: 15px;
+  color: #475569;
+  margin-bottom: 20px;
+}
+
+.pesan-form {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #1e293b;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #0284c7;
+}
+
+/* Pesan status validasi formulir */
+.form-status {
+  font-size: 14px;
+  margin-bottom: 14px;
+  min-height: 20px;
+}
+
+.form-status.error {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.form-status.success {
+  color: #16a34a;
+  font-weight: 500;
+}
+
+.pesan-form button {
+  border: none;
+  cursor: pointer;
+}
+
+/* Penyesuaian bagian Pesan untuk layar kecil */
+@media (max-width: 600px) {
+  .pesan-section {
+    padding: 40px 16px;
+  }
+
+  .pesan-form {
+    padding: 18px;
+  }
+}
+
+/* ================================
+   Animasi & Interaksi Tambahan
+   ================================ */
+
+/* Scroll reveal section: mulai dari opacity 0 dan turun 40px, durasi 0.8s ease-out */
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-ready.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Elemen masuk satu per satu (stagger): jeda antar-elemen diatur via JS */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.stagger-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Pembungkus kartu Skills untuk entrance animation agar tidak bentrok dengan hover/spotlight kartu */
+.skill-card-wrap.skill-reveal {
+  opacity: 0;
+  transform: translateY(40px) scale(0.9);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.skill-card-wrap.skill-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Judul muncul per kata: tiap kata dibungkus span .word-reveal */
+.word-reveal {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+.is-visible .word-reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tombol kembali ke atas di pojok kanan bawah */
+.back-to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background-color: #1e293b;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+  z-index: 90;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: #0284c7;
+  transform: translateY(-4px);
+}
+
+/* Spotlight card hanya aktif pada perangkat yang mendukung hover (bukan layar sentuh ponsel) */
+@media (hover: hover) {
+  .skill-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Cahaya radial lembut beradius 250px mengikuti posisi kursor (--x, --y) */
+  .skill-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      250px circle at var(--x, 50%) var(--y, 50%),
+      rgba(56, 189, 248, 0.28),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+
+  .skill-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Hormati prefers-reduced-motion: matikan scroll halus dan animasi besar,
+   tetapi tetap pertahankan efek hover pada tombol dan kartu */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .home-photo img {
+    animation: none;
+  }
+
+  .reveal-ready,
+  .stagger-item,
+  .skill-card-wrap.skill-reveal,
+  .word-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
