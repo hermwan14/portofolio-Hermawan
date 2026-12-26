@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!-- Menandakan bahwa dokumen ini menggunakan standar HTML5 -->
+<html lang="id">
+
+<head>
+  <!-- Mengatur pengkodean karakter agar mendukung teks dan simbol dengan benar -->
+  <meta charset="UTF-8">
+
+  <!-- Membuat tampilan website menyesuaikan lebar layar perangkat (responsif) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Judul halaman yang tampil pada tab browser -->
+  <title>Personal Portfolio</title>
+
+  <!-- Menghubungkan file CSS eksternal untuk mengatur tampilan website -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Navigasi utama (navbar) yang menempel di bagian atas halaman -->
+  <header class="navbar">
+    <!-- Canvas untuk animasi latar titik dan garis jaringan pada navbar -->
+    <canvas id="navbarCanvas" class="navbar-canvas" aria-hidden="true"></canvas>
+
+    <nav aria-label="Navigasi Utama">
+      <!-- Daftar menu dengan tautan anchor menuju id masing-masing bagian -->
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#pesan">Pesan</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Wadah utama halaman; setiap section sudah diberi id sebagai target anchor navbar -->
+  <main>
+    <!-- Bagian Home: menampilkan perkenalan singkat, foto profil, dan tombol ajakan -->
+    <section id="home" class="home-section">
+      <div class="home-container">
+        <!-- Kolom teks perkenalan -->
+        <div class="home-text">
+          <!-- Nama lengkap pemilik portofolio -->
+          <h1>Muhammad Hermawan</h1>
+
+          <!-- Profesi atau status saat ini -->
+          <p class="home-role">Mahasiswa D4 Bisnis Digital, Politeknik Negeri Banjarmasin</p>
+
+          <!-- Ringkasan singkat keahlian yang dipelajari -->
+          <p class="home-summary">
+            Mahasiswa yang sedang belajar digital marketing, media sosial, affiliate, dan membuat website dengan bantuan AI.
+          </p>
+
+          <!-- Tombol ajakan menuju bagian About dan Contact -->
+          <div class="home-actions">
+            <a href="#about" class="btn btn-primary">Tentang Saya</a>
+            <a href="#contact" class="btn btn-secondary">Hubungi Saya</a>
+          </div>
+        </div>
+
+        <!-- Kolom foto profil -->
+        <figure class="home-photo">
+          <img src="assets/images/profile.png" alt="Foto Muhammad Hermawan">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Bagian About: biografi singkat, pendidikan, pengalaman, minat, dan cita-cita -->
+    <section id="about" class="about-section">
+      <div class="about-container">
+        <h2 class="section-title">Tentang Saya</h2>
+
+        <!-- Deskripsi atau biografi singkat -->
+        <p class="about-bio">
+          Saya Muhammad Hermawan, mahasiswa D4 Bisnis Digital di Politeknik Negeri Banjarmasin.
+          Saya tertarik mempelajari digital marketing, media sosial, affiliate, dan membuat website dengan bantuan AI.
+        </p>
+
+        <!-- Riwayat pendidikan -->
+        <div class="about-group">
+          <h3>Riwayat Pendidikan</h3>
+          <ul class="about-list">
+            <li>MAN 2 Kota Banjarmasin (2022-2025)</li>
+            <li>Politeknik Negeri Banjarmasin, D4 Bisnis Digital (2025-sekarang)</li>
+          </ul>
+        </div>
+
+        <!-- Pengalaman -->
+        <div class="about-group">
+          <h3>Pengalaman</h3>
+          <ul class="about-list">
+            <li>Magang sebagai mekanik di dealer Honda Nusantara Surya Sakti Banjarmasin (Maret-April 2024 dan Juni-Juli 2024).</li>
+            <li>Proyek kuliah: menganalisis hambatan bisnis UMKM dan mencari solusinya.</li>
+          </ul>
+        </div>
+
+        <!-- Minat -->
+        <div class="about-group">
+          <h3>Minat</h3>
+          <ul class="about-list">
+            <li>Digital marketing</li>
+            <li>Media sosial</li>
+            <li>Affiliate</li>
+            <li>Membuat website dengan AI</li>
+          </ul>
+        </div>
+
+        <!-- Tujuan atau cita-cita -->
+        <div class="about-group">
+          <h3>Tujuan</h3>
+          <p>
+            Mengembangkan kemampuan di bidang digital marketing dan affiliate.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Skills: menampilkan daftar keahlian dalam bentuk kartu/grid -->
+    <section id="skills" class="skills-section">
+      <div class="skills-container">
+        <h2 class="section-title">Keahlian (Skills)</h2>
+
+        <!-- Grid responsif untuk menampung kartu skill -->
+        <div class="skills-grid">
+          <!-- Kartu Skill 1 (dibungkus .skill-card-wrap agar animasi masuk tidak bentrok dengan hover/spotlight) -->
+          <div class="skill-card-wrap">
+            <article class="skill-card">
+              <h3>Editing Video</h3>
+              <p class="skill-level">Tingkat: Dasar</p>
+              <p class="skill-desc">
+                Mampu melakukan editing video dasar.
+              </p>
+            </article>
+          </div>
+
+          <!-- Kartu Skill 2 -->
+          <div class="skill-card-wrap">
+            <article class="skill-card">
+              <h3>Membuat Website dengan AI</h3>
+              <p class="skill-level">Tingkat: Pemula</p>
+              <p class="skill-desc">
+                Membuat website dengan bantuan AI, termasuk portofolio ini.
+              </p>
+            </article>
+          </div>
+
+          <!-- Kartu Skill 3 -->
+          <div class="skill-card-wrap">
+            <article class="skill-card">
+              <h3>Analisis Bisnis</h3>
+              <p class="skill-level">Tingkat: Dasar</p>
+              <p class="skill-desc">
+                Menganalisis hambatan bisnis UMKM dan mencari solusinya dalam proyek kuliah.
+              </p>
+            </article>
+          </div>
+
+          <!-- Kartu Skill 4 -->
+          <div class="skill-card-wrap">
+            <article class="skill-card">
+              <h3>Digital Marketing</h3>
+              <p class="skill-level">Tingkat: Pemula</p>
+              <p class="skill-desc">
+                Mempelajari pemasaran digital dan media sosial.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Contact: informasi kontak dan tautan aktif -->
+    <section id="contact" class="contact-section">
+      <div class="contact-container">
+        <h2 class="section-title">Kontak (Contact)</h2>
+        <p class="contact-note">
+          Silakan hubungi saya melalui informasi berikut.
+        </p>
+
+        <!-- Daftar informasi kontak -->
+        <ul class="contact-list">
+          <li>
+            <strong>Nama:</strong> Muhammad Hermawan
+          </li>
+          <li>
+            <strong>Lokasi:</strong> Banjarmasin, Kalimantan Selatan
+          </li>
+          <li>
+            <strong>Telepon:</strong>
+            <!-- Format tautan telepon menggunakan tel:nomor -->
+            <a href="tel:+6289690855947">089690855947</a>
+          </li>
+          <li>
+            <strong>WhatsApp:</strong>
+            <!-- Format tautan WhatsApp menggunakan https://wa.me/nomor (kode negara tanpa +, spasi, atau strip) -->
+            <a href="https://wa.me/6289690855947" target="_blank" rel="noopener noreferrer">Chat via WhatsApp</a>
+          </li>
+          <li>
+            <strong>Email:</strong>
+            <!-- Format tautan email menggunakan mailto:alamat -->
+            <a href="mailto:hrmwan1407@gmail.com">hrmwan1407@gmail.com</a>
+          </li>
+        </ul>
+
+        <!-- Tautan media sosial (dibuka di tab baru) -->
+        <div class="social-links">
+          <h3>Media Sosial</h3>
+          <div class="social-buttons">
+            <a href="https://www.instagram.com/wann.to_/" target="_blank" rel="noopener noreferrer" class="social-link">Instagram (@wann.to_)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian Pesan: formulir untuk menyusun pesan yang akan dibuka di WhatsApp -->
+    <section id="pesan" class="pesan-section">
+      <div class="pesan-container">
+        <h2 class="section-title">Kirim Pesan</h2>
+        <p class="pesan-info">
+          Silakan isi formulir di bawah ini untuk menghubungi saya via WhatsApp.
+          <strong>Catatan:</strong> pesan baru benar-benar terkirim setelah Anda menekan tombol kirim di aplikasi WhatsApp.
+        </p>
+
+        <!-- Formulir pesan; validasi dan penyusunan URL WhatsApp ditangani oleh js/script.js -->
+        <form id="pesanForm" class="pesan-form" novalidate>
+          <div class="form-group">
+            <label for="namaPengirim">Nama Pengirim</label>
+            <input type="text" id="namaPengirim" name="namaPengirim" placeholder="Masukkan nama Anda" required>
+          </div>
+
+          <div class="form-group">
+            <label for="judulPesan">Judul Pesan</label>
+            <input type="text" id="judulPesan" name="judulPesan" placeholder="Masukkan judul atau subjek pesan" required>
+          </div>
+
+          <div class="form-group">
+            <label for="isiPesan">Isi Pesan</label>
+            <textarea id="isiPesan" name="isiPesan" rows="5" placeholder="Tulis pesan Anda di sini..." required></textarea>
+          </div>
+
+          <!-- Tempat menampilkan pesan peringatan atau status pengiriman -->
+          <p id="formStatus" class="form-status" aria-live="polite"></p>
+
+          <button type="submit" class="btn btn-primary">Kirim</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tombol kembali ke atas halaman (muncul saat halaman digulir) -->
+  <button id="backToTop" class="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">&#8593;</button>
+
+  <!-- Menghubungkan file JavaScript eksternal di akhir body agar HTML dimuat lebih dulu -->
+  <script src="js/script.js"></script>
+</body>
+
+</html>
